@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 742" width="960" height="742" role="img" aria-label="Zettabranch architecture: control plane, CloudNativePG, and both ZFS pools on a single storage VM, all inside the customer VPC">
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c4cbd8"/></marker>
+<marker id="arwh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d1560a"/></marker>
+<marker id="arwc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0c8f81"/></marker>
+</defs>
+<rect width="960" height="742" fill="#ffffff"/>
+<rect x="214" y="20" width="128" height="30" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="278" y="40" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">psql</text>
+<rect x="354" y="20" width="128" height="30" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="418" y="40" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">your app / ORM</text>
+<rect x="494" y="20" width="128" height="30" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="558" y="40" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">CI pipeline</text>
+<rect x="634" y="20" width="128" height="30" rx="8" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="698" y="40" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="11" fill="#606b7d" font-weight="400" text-anchor="middle">coding agent</text>
+<path d="M480.0 50 L480.0 86" stroke="#c4cbd8" stroke-width="1.5" fill="none" marker-end="url(#arw)"/>
+<text x="490.0" y="73" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">postgresql://</text>
+<rect x="16" y="94" width="928" height="632" rx="14" fill="#fcfdfe" stroke="#8d9bad" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="34" y="121" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10" fill="#8d9bad" font-weight="700" text-anchor="start" letter-spacing="1.2">YOUR VPC · YOUR CLOUD ACCOUNT</text>
+<text x="284" y="121" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">data, control plane and storage all run here — nothing leaves</text>
+<rect x="34" y="134" width="892" height="100" rx="10" fill="#eeecfe" stroke="#cdc9fb" stroke-width="1"/>
+<text x="50" y="155" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#5b54e6" font-weight="700" text-anchor="start" letter-spacing="1.2">ZETTABRANCH CONTROL PLANE</text>
+<text x="910" y="155" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10.5" fill="#5b54e6" font-weight="400" text-anchor="end">zettab CLI  ·  REST  ·  web console</text>
+<rect x="50.0" y="164" width="278.6666666666667" height="56" rx="8" fill="#fbfcfd" stroke="#cdc9fb" stroke-width="1"/>
+<text x="64.0" y="183" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="12.5" fill="#1c2230" font-weight="600" text-anchor="start">SQL gateway</text>
+<text x="64.0" y="199" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">routes by branch;</text>
+<text x="64.0" y="212" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">wakes it on first query</text>
+<rect x="344.6666666666667" y="164" width="278.6666666666667" height="56" rx="8" fill="#fbfcfd" stroke="#cdc9fb" stroke-width="1"/>
+<text x="358.6666666666667" y="183" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="12.5" fill="#1c2230" font-weight="600" text-anchor="start">Branch operator</text>
+<text x="358.6666666666667" y="199" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">owns every resource</text>
+<text x="358.6666666666667" y="212" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">a branch needs</text>
+<rect x="639.3333333333334" y="164" width="278.6666666666667" height="56" rx="8" fill="#fbfcfd" stroke="#cdc9fb" stroke-width="1"/>
+<text x="653.3333333333334" y="183" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="12.5" fill="#1c2230" font-weight="600" text-anchor="start">REST API + console</text>
+<text x="653.3333333333334" y="199" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">projects, branches,</text>
+<text x="653.3333333333334" y="212" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">versions, scoped tokens</text>
+<path d="M480.0 234 L480.0 256" stroke="#c4cbd8" stroke-width="1.5" fill="none" marker-end="url(#arw)"/>
+<rect x="34" y="262" width="892" height="108" rx="10" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="50" y="283" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="700" text-anchor="start" letter-spacing="1.2">POSTGRES — CLOUDNATIVEPG</text>
+<text x="910" y="283" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="end">k3s  ·  AKS  ·  GKE  ·  EKS</text>
+<text x="50" y="299" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">vanilla Postgres, unmodified — every extension, driver and ORM</text>
+<rect x="96" y="310" width="138" height="46" rx="8" fill="#fbf0e7" stroke="#f2caab" stroke-width="1"/>
+<text x="110" y="329" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="12.5" fill="#1c2230" font-weight="600" text-anchor="start">main</text>
+<circle cx="114" cy="342" r="3.5" fill="#d1560a"/>
+<text x="124" y="346" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#d1560a" font-weight="400" text-anchor="start">running</text>
+<rect x="250" y="310" width="138" height="46" rx="8" fill="#fbf0e7" stroke="#f2caab" stroke-width="1"/>
+<text x="264" y="329" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="12.5" fill="#1c2230" font-weight="600" text-anchor="start">dev1</text>
+<circle cx="268" cy="342" r="3.5" fill="#d1560a"/>
+<text x="278" y="346" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#d1560a" font-weight="400" text-anchor="start">running</text>
+<rect x="636" y="310" width="138" height="46" rx="8" fill="#e6f5f2" stroke="#a6ddd5" stroke-width="1"/>
+<text x="650" y="329" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="12.5" fill="#1c2230" font-weight="600" text-anchor="start">dev2</text>
+<circle cx="654" cy="342" r="3.5" fill="#0c8f81"/>
+<text x="664" y="346" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#0c8f81" font-weight="400" text-anchor="start">sleeping</text>
+<path d="M165 356 L165 392" stroke="#d1560a" stroke-width="1.5" fill="none" opacity="0.75" marker-end="url(#arwh)"/>
+<path d="M319 356 L319 392" stroke="#d1560a" stroke-width="1.5" fill="none" opacity="0.75" marker-end="url(#arwh)"/>
+<path d="M705 356 L705 392" stroke="#0c8f81" stroke-width="1.5" fill="none" opacity="0.75" marker-end="url(#arwc)"/>
+<rect x="34" y="398" width="892" height="314" rx="10" fill="#f6f7f9" stroke="#e7eaf0" stroke-width="1"/>
+<text x="50" y="419" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="700" text-anchor="start" letter-spacing="1.2">MAYASCALE STORAGE ENGINE — ONE STORAGE VM</text>
+<text x="386" y="419" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">both pools on the same node · no cluster to stand up</text>
+<rect x="50" y="436" width="388.0" height="258" rx="10" fill="#fbf0e7" stroke="#f2caab" stroke-width="1"/>
+<text x="66" y="460" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#d1560a" font-weight="700" text-anchor="start" letter-spacing="1.2">HOT — ZFS ZPOOL ON LOCAL NVME</text>
+<rect x="66" y="474" width="112" height="42" rx="7" fill="#fbfcfd" stroke="#f2caab" stroke-width="1"/>
+<text x="122.0" y="494.0" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#d1560a" font-weight="400" text-anchor="middle">main</text>
+<text x="122.0" y="508.0" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#606b7d" font-weight="400" text-anchor="middle" letter-spacing="0.8">ZVOL</text>
+<rect x="188" y="474" width="112" height="42" rx="7" fill="#fbfcfd" stroke="#f2caab" stroke-width="1"/>
+<text x="244.0" y="494.0" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#d1560a" font-weight="400" text-anchor="middle">dev1</text>
+<text x="244.0" y="508.0" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#606b7d" font-weight="400" text-anchor="middle" letter-spacing="0.8">ZVOL</text>
+<text x="66" y="540" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">A fork is a ZFS clone of a version snapshot:</text>
+<text x="66" y="554" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">instant at any size, 8K blocks matching a Postgres</text>
+<text x="66" y="568" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">page, storing only the blocks it changes.</text>
+<rect x="66" y="584" width="356.0" height="76" rx="9" fill="#fdf7f1" stroke="#f2caab" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="80" y="605" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="700" text-anchor="start" letter-spacing="1.2">zpool</text>
+<text x="124" y="605" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#d1560a" font-weight="400" text-anchor="start">data-pool-1</text>
+<text x="408.0" y="605" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9" fill="#606b7d" font-weight="400" text-anchor="end">vdevs = local NVMe</text>
+<rect x="80.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#f2caab" stroke-width="1"/>
+<text x="118.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">nvme0</text>
+<rect x="164.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#f2caab" stroke-width="1"/>
+<text x="202.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">nvme1</text>
+<rect x="248.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#f2caab" stroke-width="1"/>
+<text x="286.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">nvme2</text>
+<rect x="332.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#f2caab" stroke-width="1"/>
+<text x="370.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">nvme3</text>
+<rect x="522.0" y="436" width="388.0" height="258" rx="10" fill="#e6f5f2" stroke="#a6ddd5" stroke-width="1"/>
+<text x="538.0" y="460" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#0c8f81" font-weight="700" text-anchor="start" letter-spacing="1.2">COLD — LIVE ZFS ZPOOL ON BUCKETS</text>
+<rect x="538.0" y="474" width="112" height="42" rx="7" fill="#fbfcfd" stroke="#a6ddd5" stroke-width="1"/>
+<text x="594.0" y="494.0" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#0c8f81" font-weight="400" text-anchor="middle">dev2</text>
+<text x="594.0" y="508.0" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="8" fill="#606b7d" font-weight="400" text-anchor="middle" letter-spacing="0.8">DATASET</text>
+<text x="662.0" y="496" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">read and written in place</text>
+<text x="538.0" y="540" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">A live zpool whose vdevs are object buckets,</text>
+<text x="538.0" y="554" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">running on this same VM — no gateway server to</text>
+<text x="538.0" y="568" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#606b7d" font-weight="400" text-anchor="start">run, and no archive to restore before querying.</text>
+<rect x="538.0" y="584" width="356.0" height="76" rx="9" fill="#f0faf8" stroke="#a6ddd5" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="552.0" y="605" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9.5" fill="#606b7d" font-weight="700" text-anchor="start" letter-spacing="1.2">zpool</text>
+<text x="596.0" y="605" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="11.5" fill="#0c8f81" font-weight="400" text-anchor="start">cold-pool-1</text>
+<text x="880.0" y="605" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="9" fill="#606b7d" font-weight="400" text-anchor="end">vdevs = object buckets</text>
+<rect x="552.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#a6ddd5" stroke-width="1"/>
+<text x="590.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">bucket0</text>
+<rect x="636.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#a6ddd5" stroke-width="1"/>
+<text x="674.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">bucket1</text>
+<rect x="720.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#a6ddd5" stroke-width="1"/>
+<text x="758.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">bucket2</text>
+<rect x="804.0" y="616" width="76.0" height="30" rx="6" fill="#fbfcfd" stroke="#a6ddd5" stroke-width="1"/>
+<text x="842.0" y="635" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="10" fill="#606b7d" font-weight="400" text-anchor="middle">bucket3</text>
+<path d="M454.0 532 L506.0 532" stroke="#0c8f81" stroke-width="1.5" marker-end="url(#arwc)"/>
+<text x="480.0" y="518" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#0c8f81" font-weight="600" text-anchor="middle">sleep</text>
+<text x="480.0" y="548" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#0c8f81" font-weight="400" text-anchor="middle">zfs send</text>
+<path d="M506.0 594 L454.0 594" stroke="#d1560a" stroke-width="1.5" marker-end="url(#arwh)"/>
+<text x="480.0" y="580" font-family="system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif" font-size="10.5" fill="#d1560a" font-weight="600" text-anchor="middle">wake</text>
+<text x="480.0" y="610" font-family="ui-monospace,SF Mono,Menlo,Consolas,monospace" font-size="9.5" fill="#d1560a" font-weight="400" text-anchor="middle">zfs recv</text>
+</svg>

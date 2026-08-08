@@ -1,0 +1,27 @@
+# Terraform — never commit state or the tfvars the deployer writes (holds your
+# project/subscription ids, key names, etc.)
+**/.terraform/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+**/terraform.tfvars
+crash.log
+
+# Deployer artifacts
+csi_backend*.json
+*.log
+
+# Local
+.DS_Store
+
+# The zettalane-terraform clone: a DEPENDENCY this product fetches, not content.
+# deploy-zettabranch.sh clones it on first run, so it must never be committed here
+# -- that would vendor one repo inside another and freeze it silently.
+/terraform/
+
+# Local working copies of the same, kept out of the product repo.
+/terraform.*/
+
+# Per-run transcripts written by deploy-zettabranch.sh / install-zettabranch-k8s.sh.
+# Useful locally and when someone sends one with a bug report; not repo content.
+/deploy-results/
