@@ -11,11 +11,13 @@ is instant whether the database is a gigabyte or a terabyte.
 
 - **Copy-on-write branching at the storage layer.** Fork a terabyte in seconds. A branch
   shares data with its parent and stores only what it changes.
-- **Versions and time travel.** Tag a version as you work, fork from any version or any
-  moment in time, and revert a branch in place.
-- **Sleep and wake.** Idle branches release their compute; the next query wakes them on
-  the same connection string.
-- **A cold pool that is still a pool.** Sleeping branches live on a second ZFS pool whose
+- **Versions and time travel.** Tag a version as you work, and fork from any version or any
+  moment in time. A hot branch can also be reverted in place; a cold one forks the version
+  instead, which gives the same content on a new branch.
+- **Sleep and wake.** An idle branch releases its compute and keeps its data on NVMe, so
+  the next query wakes it in seconds on the same connection string. Draining a node goes
+  further and evacuates parked branches to the cold pool.
+- **A cold pool that is still a pool.** Evacuated branches live on a second ZFS pool whose
   vdevs are object buckets — read and written in place, not archived and restored. It runs
   on the same storage node, so there is no gateway VM to size or pay for. Moving between
   tiers is `zfs send` / `zfs recv`, and a large idle branch costs bucket prices.
@@ -66,7 +68,8 @@ listing and confirms with you before creating anything.
 | Software licence | **Free** | Metered per instance-hour by the cloud Marketplace |
 | Storage nodes | Single node | Two-node active-active |
 | High availability | — | Automatic failover between nodes |
-| Branching, versions, revert | Yes | Yes |
+| Branching and versions | Yes | Yes |
+| Revert in place | Yes | Yes — on hot branches; cold branches fork the version instead |
 | Sleep and wake | Yes | Yes |
 | Object cold tier | Licensed option — [ask us](mailto:hello@zettabranch.ai) | Yes, on by default |
 | Clouds | AWS, Azure, GCP | AWS, Azure, GCP |

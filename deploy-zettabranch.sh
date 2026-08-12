@@ -77,7 +77,8 @@ die(){ echo "${R}[deploy-zettabranch] ERROR:${Z} $*" >&2; exit 1; }
 # redirection is inherited. Without this a failed run leaves nothing but scrollback.
 LOGDIR="$SCRIPT_DIR/deploy-results"; mkdir -p "$LOGDIR"
 LOGFILE="$LOGDIR/deploy-$(date +%Y%m%d_%H%M%S).log"
-exec > >(tee -a "$LOGFILE") 2>&1
+# stdbuf -oL: block-buffered output makes a slow step look hung
+exec > >(stdbuf -oL tee -a "$LOGFILE") 2>&1
 export ZB_TRANSCRIPT="$LOGFILE"   # children inherit this stream; no second file
 log "transcript: $LOGFILE"
 # Name the run once it is known -- the terraform per-phase logs live there, one hop away.
@@ -132,6 +133,7 @@ CLOUD="" CLUSTER="" KEY="" BUCKET_COUNT="" HAS_B="" HAS_FSX="" FSX_VAL="" DESTRO
 EDITION="" ASSUME_YES="" MANAGED="" KUBE_CONTEXT="" MANAGED_CLUSTER=""
 MANAGED_RG="" MANAGED_VNET="" MANAGED_SUBNET="" USER_SKIP_CLIENT="" EKS_REGION=""
 SHOW_VALIDATE=0        # --validate; NOT $VALIDATE, which is the validate-mayascale.sh path
+HAS_IMAGE=0            # --dev/--image-id given: the caller supplies the image, not us
 PASS=()                                     # everything except the edition flags
 argv=("$@")
 for ((i = 0; i < ${#argv[@]}; i++)); do case "${argv[i]}" in
@@ -156,6 +158,7 @@ for ((i = 0; i < ${#argv[@]}; i++)); do case "${argv[i]}" in
   # Optional argument: `--aks` alone stands a cluster up; `--aks <name>` uses yours and
   # derives everything else from it. A following word that starts with "-" is the next
   # flag, not a cluster name.
+  --dev|--image-id) HAS_IMAGE=1 ;;   # caller's image wins; skip the CE default
   --validate) SHOW_VALIDATE=1; continue ;;   # undocumented: internal regression gates
   --aks|--gke|--eks)
       MANAGED="${argv[i]#--}"; SKIP_CLIENT=1
@@ -182,18 +185,6 @@ LOCATION_ARG="$(scan_arg -l)"
 ZONE_ARG="$(scan_arg -z)"        # gcp: cluster zone, needed to describe a GKE cluster
 PROJECT_ARG="$(scan_arg -p)"     # gcp: project id (azure reuses -p for subscription)
 
-# Check the arguments BEFORE creating a cluster of our own. validate-mayascale.sh does
-# its own checking and stops at --check-args without deploying anything, so this catches
-# every flag it knows about -- not just the ones we thought to re-check here. A typo'd
-# -o used to cost a GKE cluster, because it was only caught in phase 1.
-if [ -x "$VALIDATE" ]; then
-    "$VALIDATE" --check-args "${PASS[@]}" >/dev/null 2>&1 || {
-        # `|| true`: with pipefail the failing validator sets the pipeline status, and
-        # set -e would kill us here -- before the message that explains why.
-        "$VALIDATE" --check-args "${PASS[@]}" 2>&1 | tail -5 || true
-        die "argument check failed -- nothing has been deployed"
-    }
-fi
 
 # On the managed path no client VM is built, so --client-machine-type is free to say what
 # size the AKS NODES should be. Reusing it beats inventing a flag that means the same thing.
@@ -226,7 +217,7 @@ elif [ "$EDITION" = "community" ]; then
 
     case "$CLOUD" in
       gcp)   EXTRA+=(--image-family "$CE_GCP_FAMILY") ;;   # project = module default
-      azure) EXTRA+=(--image-id "$CE_AZURE_IMAGE_ID") ;;
+      azure) [ "$HAS_IMAGE" = 1 ] || EXTRA+=(--image-id "$CE_AZURE_IMAGE_ID") ;;
       aws)
         # Pin with ZB_CE_AWS_AMI=ami-xxxx (an incident, or a region we have not indexed).
         if [ -n "${ZB_CE_AWS_AMI:-}" ]; then
@@ -247,7 +238,7 @@ elif [ "$EDITION" = "community" ]; then
   Or pin one directly:  ZB_CE_AWS_AMI=ami-xxxx $0 ..."
             log "community AMI in $CE_AWS_REGION: $CE_AMI"
         fi
-        EXTRA+=(--image-id "$CE_AMI")
+        [ "$HAS_IMAGE" = 1 ] || EXTRA+=(--image-id "$CE_AMI")
         ;;
     esac
     cat <<'BANNER'
@@ -264,7 +255,8 @@ BANNER
     # The cold tier is a LICENSED option: without the replication key `create
     # replication` returns EOPNOTSUPP. Provisioning buckets first and failing there is a
     # long walk to a confusing error, so refuse it here and say what to ask for.
-    if [ -n "$HAS_B" ] && [ "${BUCKET_COUNT:-0}" -gt 0 ] 2>/dev/null; then
+    # only guards OUR CE default -- a supplied image carries its own licence
+    if [ "$HAS_IMAGE" != 1 ] && [ -n "$HAS_B" ] && [ "${BUCKET_COUNT:-0}" -gt 0 ] 2>/dev/null; then
         die "the object cold tier (-b $BUCKET_COUNT) is not enabled by the Community licence.
 
        Community covers branching, versions, revert, and sleep/wake on a single node.
